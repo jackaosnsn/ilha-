@@ -1,0 +1,31 @@
+name: Gerar EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Baixar motor Windows
+        run: |
+          Invoke-WebRequest -Uri "https://nwjs.io" -OutFile "nw.zip"
+          Expand-Archive -Path "nw.zip" -DestinationPath "temp"
+          Move-Item -Path "temp\nwjs-v0.72.0-win-x64" -Destination "JogoPronto"
+
+      - name: Criar EXE
+        run: |
+          Rename-Item -Path "JogoPronto\nw.exe" -NewName "IlhaFinal3D.exe"
+          Copy-Item -Path "index.html" -Destination "JogoPronto\index.html"
+          Copy-Item -Path "package.json" -Destination "JogoPronto\package.json"
+          Compress-Archive -Path "JogoPronto\*" -DestinationPath "IlhaFinal3D.zip"
+
+      - name: Salvar Download
+        uses: actions/upload-artifact@v4
+        with:
+          name: IlhaFinal3D-EXE
+          path: IlhaFinal3D.zip
