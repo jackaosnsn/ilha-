@@ -35,7 +35,7 @@ jobs:
 
       - name: Configurar Tela Cheia e Paisagem
         run: |
-          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape" android:theme="@android:style\/Theme.NoTitleBar.Fullscreen"/' android/app/src/main/AndroidManifest.xml
+          python3 -c "p='android/app/src/main/AndroidManifest.xml'; open(p,'w').write(open(p).read().replace('<activity ', '<activity android:screenOrientation=\"sensorLandscape\" ', 1))"
 
       - name: Compilar APK
         run: |
