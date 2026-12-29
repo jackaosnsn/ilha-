@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Baixar motor Windows
-        run: npm install nw@0.72.0 --no-save
+        run: npm install nw@0.50.2 --no-save
 
       - name: Criar EXE
         run: |
