@@ -1,0 +1,13 @@
+{
+  "name": "ilha-final-3d",
+  "version": "1.0.0",
+  "main": "index.html",
+  "chromium-args": "--ignore-gpu-blocklist --disable-gpu-vsync --enable-webgl --in-process-gpu",
+  "window": {
+    "title": "Ilha Final 3D",
+    "fullscreen": true,
+    "frame": false,
+    "width": 854,
+    "height": 480
+  }
+}
