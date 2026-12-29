@@ -25,7 +25,8 @@ jobs:
         run: |
           mkdir -p www
           cp index.html www/
-          curl -sL "https://cloudflare.com" -o www/three.min.js
+          npm install three@0.128.0 --no-save
+          cp node_modules/three/build/three.min.js www/three.min.js
           sed -i 's|https://cloudflare.com|three.min.js|g' www/index.html
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
